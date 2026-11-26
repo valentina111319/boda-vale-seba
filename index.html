@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vale &amp; Seba · Nuestra boda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@400;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierno y cinematográfico, como los créditos de una película de boda
+   IDEA: el arco de la ceremonia; la galería se recorre como un rollo de película por capítulos
+   PICTURE: la foto de portada dentro de un arco que se abre hasta llenar la pantalla
+   COLOUR and TYPE: marfil, tinta cálida y un acento frambuesa; cada capítulo tiñe el fondo (rosa, salvia, noche). Cormorant itálica + Manrope
+   LAYOUT: compu = scroll vertical que mueve un riel horizontal; celular = pilas de polaroids que se pasan con el dedo */
+:root{color-scheme:light;
+  --bg:light-dark(#ffffff,#141210);--ink:light-dark(#241c18,#efe6da);
+  --soft:light-dark(#6f625a,#b4a79b);--acc:light-dark(#8c2f4d,#e49ab2);
+  --serif:"Cormorant Garamond",Georgia,serif;--sans:Manrope,system-ui,sans-serif}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;
+  transition:background-color .9s ease,color .9s ease}
+body[data-tono=noche]{--bg:#17151f;--ink:#f1e9dc;--soft:#a9a1b4;--acc:#e8a0b8}
+img{display:block}
+a{color:inherit}
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+
+/* ---------- portada ---------- */
+.hero{height:230vh;position:relative}
+.hero-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.arch{position:absolute;left:50%;top:50%;width:var(--w,40vw);height:var(--h,64vh);
+  transform:translate(-50%,calc(-50% + var(--oy,6vh)));border-radius:var(--r,999px) var(--r,999px) 0 0;overflow:hidden;
+  animation:archIn 1.6s cubic-bezier(.7,0,.2,1) both}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:scale(var(--s,1.25))}
+.arch::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(10,8,8,var(--shade,0)))}
+@keyframes archIn{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+.names{position:absolute;top:5vh;left:0;right:0;z-index:2;margin:0;text-align:center;font:italic 400 clamp(54px,8.5vw,136px)/1 var(--serif);
+  letter-spacing:-.01em;text-wrap:balance;padding:0 16px;
+  opacity:var(--no,1);transform:translateY(var(--ny,0px))}
+.names .amp{font-size:.62em;color:var(--acc);margin:0 .18em}
+.ch{display:inline-block;animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.9s + var(--d)*45ms)}
+@keyframes rise{from{opacity:0;transform:translateY(.5em) rotate(4deg);filter:blur(6px)}}
+.hero-info{position:absolute;z-index:3;left:0;right:0;bottom:12vh;text-align:center;color:#fff;
+  opacity:var(--io,0);transform:translateY(calc((1 - var(--io,0)) * 30px))}
+.hero-info p{margin:0;font:italic 400 clamp(26px,3.4vw,44px)/1.1 var(--serif)}
+.hero-info span{display:block;margin-top:10px;font-size:15px;letter-spacing:.02em;opacity:.9}
+.cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:3;font-size:14px;color:var(--soft);
+  display:flex;flex-direction:column;align-items:center;gap:10px;opacity:var(--no,1)}
+.cue i{width:1px;height:44px;background:currentColor;transform-origin:top;animation:cue 2s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* ---------- capítulos (compu) ---------- */
+.cap{position:relative}
+.pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.track{display:flex;align-items:center;gap:clamp(40px,6vw,110px);height:100%;padding:0 8vw;width:max-content;will-change:transform}
+.title-card{width:max-content;flex:none}
+.title-card h2{white-space:nowrap}
+.title-card h2{margin:0;font:italic 400 clamp(64px,9vw,150px)/.9 var(--serif);letter-spacing:-.02em}
+.title-card p{margin:22px 0 0;max-width:34ch;font-size:17px;color:var(--soft)}
+.title-card small{display:block;margin-top:28px;font-size:14px;color:var(--acc)}
+.ph{flex:none;margin:0;height:var(--ph,62vh);cursor:pointer;align-self:var(--al,center)}
+.ph.t{--al:flex-start;margin-top:12vh}.ph.b{--al:flex-end;margin-bottom:15vh}
+.ph.sm{--ph:48vh}.ph.lg{--ph:72vh}
+.ph-in{height:100%;overflow:hidden;clip-path:inset(100% 0 0 0);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1)}
+.ph.arc .ph-in{border-radius:999px 999px 0 0}
+.ph.in .ph-in{clip-path:inset(0)}
+.ph-in{position:relative}
+.ph .m{display:block;height:100%;width:auto;transform:translateX(var(--px,0px)) scale(1.16);transition:filter .5s}
+.ph:hover .m{filter:brightness(1.06) saturate(1.08)}
+.play{position:absolute;left:14px;top:14px;z-index:2;display:flex;align-items:center;gap:6px;padding:6px 12px 6px 10px;border-radius:99px;
+  background:rgba(0,0,0,.45);backdrop-filter:blur(6px);color:#fff;font:600 13px var(--sans);font-style:normal;pointer-events:none}
+.ph.arc .play{left:50%;transform:translateX(-50%);top:auto;bottom:14px}
+.ph figcaption{margin-top:12px;font-size:14px;color:var(--soft);opacity:0;transition:opacity .8s .6s}
+.ph.in figcaption{opacity:1}
+.quote{flex:none;width:min(36vw,480px);font:italic 400 clamp(34px,3.6vw,58px)/1.08 var(--serif);text-wrap:balance}
+.quote::before{content:"“";display:block;font-size:2.2em;line-height:.6;color:var(--acc)}
+.next-card{flex:none;font-size:15px;color:var(--soft);padding-right:4vw}
+.next-card b{display:block;font:italic 400 clamp(40px,5vw,80px)/1 var(--serif);color:var(--ink)}
+.bar{position:absolute;left:8vw;right:8vw;bottom:32px;height:2px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.bar i{display:block;height:100%;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(var(--p,0))}
+
+/* ---------- polaroids (celular) ---------- */
+.mob{display:none;padding:72px 20px 56px}
+.mob h2{margin:0;font:italic 400 clamp(52px,15vw,80px)/.95 var(--serif);letter-spacing:-.02em}
+.mob>p{margin:14px 0 0;color:var(--soft);max-width:40ch}
+.stack{position:relative;height:min(118vw,560px);margin-top:28px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.card{position:absolute;left:50%;top:50%;width:min(76vw,340px);padding:10px 10px 0;background:#fdfbf7;color:#2a211c;
+  box-shadow:0 1px 2px rgba(0,0,0,.12),0 18px 40px -12px rgba(40,20,10,.35);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s;cursor:grab}
+.card .m{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;pointer-events:none;background:#222}
+.card .play{top:20px;left:20px}
+.card span{display:block;min-height:50px;padding:8px 4px 12px;font:500 24px/1.1 Caveat,cursive;text-align:center}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px}
+.ctrl button,.lb button{width:48px;height:48px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);
+  background:transparent;color:inherit;font:20px/1 var(--sans);cursor:pointer}
+.ctrl button:focus-visible,.lb button:focus-visible,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.ctrl output{min-width:5ch;text-align:center;font-variant-numeric:tabular-nums;color:var(--soft)}
+.hint{text-align:center;font-size:13px;color:var(--soft);margin-top:10px}
+
+/* ---------- ver todas ---------- */
+.ver-todas{display:inline-flex;align-items:center;gap:18px;margin-top:26px;padding:8px 22px 8px 10px;min-height:64px;border-radius:99px;
+  border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;
+  transition:background-color .3s,border-color .3s}
+.ver-todas:hover{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.ver-todas .pila{position:relative;flex:none;width:64px;height:56px}
+.ver-todas .pila img{position:absolute;left:50%;top:50%;width:40px;height:48px;object-fit:cover;border:3px solid #fff;border-radius:2px;
+  box-shadow:0 4px 10px -4px rgba(0,0,0,.45);transform:translate(-50%,-50%) rotate(var(--r));transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.ver-todas:hover .pila img{transform:translate(calc(-50% + var(--x)),-50%) rotate(calc(var(--r) * 1.6))}
+.vt-txt{font:600 15px/1.25 var(--sans)}
+.vt-txt small{display:block;margin:2px 0 0!important;font:400 13px var(--sans);color:var(--soft)}
+.ver-todas:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.btn-ver{display:block;margin:22px auto 0;min-height:48px;padding:12px 26px;border-radius:99px;border:1px solid var(--ink);background:transparent;color:inherit;font:600 15px var(--sans);cursor:pointer}
+.gd{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fff;color:#241c18;overflow:auto;overscroll-behavior:contain}
+.gd[data-tono=noche]{background:#17151f;color:#f1e9dc}
+.gd::backdrop{background:rgba(0,0,0,.4)}
+.gd[open]{animation:gdIn .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes gdIn{from{opacity:0;transform:translateY(40px)}}
+.gd header{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:16px max(4vw,16px);background:color-mix(in srgb,currentColor 0%,transparent);backdrop-filter:blur(14px)}
+.gd[data-tono=noche] header{background:rgba(23,21,31,.8)}.gd:not([data-tono=noche]) header{background:rgba(255,255,255,.85)}
+.gd h3{margin:0;font:italic 400 clamp(32px,4vw,52px)/1 var(--serif)}
+.gd header span{display:block;font-size:14px;opacity:.65;margin-top:4px}
+.gd header button{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;font-size:20px;cursor:pointer}
+/* filas justificadas: mantiene el orden cronológico de izquierda a derecha */
+.gd-cols{display:flex;flex-wrap:wrap;gap:10px;padding:8px max(4vw,16px) 60px}
+.gd-cols::after{content:"";flex-grow:999}
+.gd-cols button{display:block;flex:var(--a) 1 calc(var(--a) * var(--h));max-width:calc(var(--a) * var(--h) * 1.6);aspect-ratio:var(--a);padding:0;border:0;background:rgba(127,127,127,.15);cursor:zoom-in;
+  border-radius:4px;overflow:hidden;opacity:0;transform:translateY(16px);animation:gdFoto .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--d) * 35ms)}
+.gd-cols img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.gd-cols button:hover img{transform:scale(1.04)}
+.gd-cols button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@keyframes gdFoto{to{opacity:1;transform:none}}
+.lb .cnt{display:block;font:600 12px var(--sans);font-style:normal;opacity:.6;margin-top:4px}
+.gd{--h:230px}@media (max-width:600px){.gd{--h:96px}.gd-cols{gap:6px}.gd-cols button{max-width:none}}
+
+/* ---------- película ---------- */
+.film{min-height:100vh;padding:clamp(64px,12vh,130px) max(5vw,16px);display:grid;align-content:center;gap:30px}
+.film-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 40px;width:100%;max-width:1240px;margin:0 auto}
+.film h2{margin:0;font:italic 400 clamp(56px,9vw,140px)/.9 var(--serif);letter-spacing:-.02em}
+.film-head p{margin:0;max-width:40ch;color:var(--soft);font-size:17px}
+.screen{position:relative;width:100%;max-width:min(1240px,calc((100vh - 340px) * 16 / 9));margin:0 auto;aspect-ratio:16/9;background:#000;overflow:hidden;
+  border-radius:var(--fr,28px);transform:scale(var(--fs,.9));box-shadow:0 40px 90px -30px rgba(0,0,0,.7)}
+.screen video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.screen .ytp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytlink{order:5;justify-self:center;margin-top:-14px;font-size:14px;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+.bp{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(255,255,255,.92);color:#17151f;font-size:30px;padding-left:6px;box-shadow:0 10px 40px rgba(0,0,0,.4);transition:transform .3s}
+.bp:hover{transform:scale(1.08)}
+.bp:focus-visible,.tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.tabs button{min-height:44px;padding:10px 20px;border-radius:99px;border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);
+  background:transparent;color:inherit;font:600 15px var(--sans);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media (max-width:600px){.screen{border-radius:12px}.bp{width:68px;height:68px;font-size:22px}}
+
+/* ---------- cierre ---------- */
+.outro{min-height:100vh;display:grid;place-content:center;text-align:center;padding:80px 20px}
+.outro h2{margin:0;font:italic 400 clamp(64px,11vw,170px)/.95 var(--serif);text-wrap:balance}
+.outro p{max-width:34ch;margin:28px auto 0;font:italic 400 clamp(22px,2.4vw,30px)/1.4 var(--serif);color:var(--ink);text-wrap:balance}
+.btn{display:inline-block;margin-top:34px;padding:15px 28px;border-radius:99px;background:var(--ink);color:var(--bg);
+  text-decoration:none;font-weight:600;transition:transform .3s}
+.btn:hover{transform:translateY(-2px)}
+.outro footer{margin-top:70px;font-size:13px;color:var(--soft)}
+[data-rev]{opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
+[data-rev].in{opacity:1;transform:none}
+
+/* ---------- visor ---------- */
+.lb{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;
+  background:rgba(14,11,10,.95);color:#f4ede4}
+.lb::backdrop{background:transparent}
+.lb[open]{display:grid;grid-template-rows:1fr auto;place-items:center}
+.lb img,.lb video{max-width:90vw;max-height:80vh;object-fit:contain;touch-action:pan-y}
+.lb .lbm{display:grid;place-items:center;min-height:0}
+[hidden]{display:none!important}
+.lb .bar2{display:flex;align-items:center;gap:16px;padding:14px 16px 22px}
+.lb .cap2{font:italic 400 22px/1.2 var(--serif);min-width:12ch;text-align:center}
+.lb .x{position:absolute;top:16px;right:16px}
+.lb button{border-color:rgba(255,255,255,.35)}
+::view-transition-group(foto){animation-duration:.55s;animation-timing-function:cubic-bezier(.7,0,.2,1)}
+
+/* ---------- cursor ---------- */
+/* cursor: un corazoncito que sigue al mouse y crece sobre las fotos */
+.cur{position:fixed;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;pointer-events:none;z-index:60;
+  display:grid;place-items:center;transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),margin .35s cubic-bezier(.2,.8,.2,1)}
+.cur svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--acc);filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
+.cur b{position:relative;margin-top:-6%;color:#fff;font:600 13px var(--sans);opacity:0;transition:opacity .2s}
+.cur.big{width:84px;height:84px;margin:-42px 0 0 -42px}.cur.big b{opacity:1}
+.cur.big svg{animation:latido 1.1s ease-in-out infinite}
+@keyframes latido{0%,100%{transform:scale(1)}15%{transform:scale(1.1)}30%{transform:scale(.96)}45%{transform:scale(1.06)}}
+@media (pointer:fine){html.corazon,html.corazon *{cursor:none!important}html.corazon .lb,html.corazon .lb *,html.corazon .gd,html.corazon .gd *{cursor:auto!important}html.corazon .gd-cols button{cursor:zoom-in!important}html.corazon .lb button{cursor:pointer!important}}
+@media (pointer:coarse){.cur{display:none}}
+
+@media (max-width:899px){
+  .pin,.cap>.bar{display:none}.cap{height:auto!important}.mob{display:block}
+  .hero{height:190vh}
+}
+@media (prefers-reduced-motion:reduce){
+  .grain,.ch,.arch,.cue i{animation:none}
+  .ph-in{clip-path:none;transition:none}.ph figcaption{opacity:1}
+  [data-rev]{opacity:1;transform:none;transition:none}
+  .gd-cols button{animation:none;opacity:1;transform:none}.gd[open]{animation:none}
+  body{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21.3s-7.6-4.7-9.8-9.4C.7 8.5 2.9 4.4 6.8 4.4c2.2 0 3.7 1.2 5.2 3.1 1.5-1.9 3-3.1 5.2-3.1 3.9 0 6.1 4.1 4.6 7.5-2.2 4.7-9.8 9.4-9.8 9.4z"/></svg><b>Ver</b></div>
+
+<header class="hero" id="inicio">
+  <div class="hero-pin">
+    <div class="arch"><img id="portada" alt=""></div>
+    <h1 class="names" id="names"></h1>
+    <div class="hero-info"><p id="fecha"></p><span id="lugar"></span></div>
+    <div class="cue">Deslizá para empezar<i></i></div>
+  </div>
+</header>
+
+<main id="caps"></main>
+
+<section class="film" id="pelicula" data-tono="noche" hidden></section>
+
+<section class="outro">
+  <h2 data-rev id="cierreT"></h2>
+  <p data-rev id="cierre"></p>
+  <footer id="pie"></footer>
+</section>
+
+<dialog class="gd" id="gd" aria-labelledby="gdT">
+  <header><div><h3 id="gdT"></h3><span id="gdN"></span></div><button id="gdX" aria-label="Cerrar">✕</button></header>
+  <div class="gd-cols" id="gdC"></div>
+</dialog>
+
+<dialog class="lb" id="lb" aria-label="Visor de fotos">
+  <button class="x" id="lbX" aria-label="Cerrar">✕</button>
+  <div class="lbm"><img id="lbImg" alt=""><video id="lbVid" controls playsinline hidden></video></div>
+  <div class="bar2">
+    <button id="lbPrev" aria-label="Foto anterior">←</button>
+    <div class="cap2" id="lbCap"></div>
+    <button id="lbNext" aria-label="Foto siguiente">→</button>
+  </div>
+</dialog>
+
+<script src="galeria.js"></script>
+<script>
+/* =====================================================================
+   CONFIGURACIÓN — cambiá solo esto para usar tus fotos
+   - Poné tus fotos en la carpeta "fotos/" (ideal: WebP, ~2000 px de lado mayor)
+   - "texto" es el epígrafe gracioso que aparece debajo de la foto (opcional: si no lo ponés, la foto va sin epígrafe)
+   - "alt" es una descripción corta para lectores de pantalla y buscadores
+   - Para un clip corto entre las fotos: { video: "videos/x.mp4", poster: "videos/x.webp", texto: "..." }
+   ===================================================================== */
+const BODA = {
+  nombres: ["Vale", "Seba"],
+  fecha: "29 de noviembre de 2025",
+  lugar: "Bienvenidos a nuestra boda",
+  portada: "fotos/portada.webp",
+  cierreTitulo: "Para siempre",
+  cierre: "Un día que va a quedar en nuestro recuerdo. Imágenes que, cada vez que volvemos a ellas, nos siguen dibujando una sonrisa y nos llenan los ojos de emoción. Porque nos recuerdan lo valioso que es nuestro amor.",
+  pie: "Vale & Seba · 29.11.2025",
+  capitulos: [
+    { titulo: "Preparativos", tono: "rosa", carpeta: "preparativos",
+      texto: "Una mezcla de paz, emoción y expectativa. En esta habitación solo se respira amor.",
+      frase: "",
+      fotos: [
+        { src: "fotos/preparativos/0005.webp", alt: "Vale en el maquillaje", texto: "Última mano de pintura antes del sí" },
+        { src: "fotos/preparativos/0040.webp", alt: "Vale mirándose en el espejo de la paleta" },
+        { src: "fotos/preparativos/0080.webp", alt: "Últimos detalles del peinado" },
+        { src: "fotos/preparativos/0053.webp", alt: "Seba y el nene de traje" },
+        { video: "videos/el-saco.mp4", poster: "videos/el-saco.webp", alt: "Seba le acomoda el saco al nene", texto: "Inspección técnica: aprobada" },
+        { src: "fotos/preparativos/0049.webp", alt: "Seba y el nene en el sillón" },
+        { src: "fotos/preparativos/0072.webp", alt: "Abrazo antes de salir" },
+        { src: "fotos/preparativos/0094.webp", alt: "Las chicas listas" },
+        { video: "videos/primera-mirada.mp4", poster: "videos/primera-mirada.webp", alt: "La primera mirada", texto: "Spoiler: le gustó" },
+        { src: "fotos/preparativos/0119.webp", alt: "En familia" },
+        { src: "fotos/preparativos/0132.webp", alt: "Camino a la ceremonia" } ] },
+    { titulo: "Ceremonia", tono: "calido", carpeta: "ceremonia",
+      texto: "Una noche de lluvia, un pasillo de luces y nuestra gente más querida alrededor. Llegó el momento de compartir este amor, y dijimos que sí.",
+      frase: "Y entonces todo se quedó en silencio.",
+      fotos: [
+        { src: "fotos/preparativos/0124.webp", alt: "Bienvenidos a nuestra boda" },
+        { video: "videos/primer-encuentro.mp4", poster: "videos/primer-encuentro.webp", alt: "El primer encuentro" },
+        { src: "fotos/ceremonia/0139.webp", alt: "La entrada de Vale", texto: "Pasarela habilitada" },
+        { video: "videos/ceremonia-clip.mp4", poster: "videos/ceremonia-clip.webp", alt: "Amor" },
+        { src: "fotos/ceremonia/0171.webp", alt: "Vale y Seba en la mesa" },
+        { src: "fotos/ceremonia/0187.webp", alt: "Risas durante la ceremonia" },
+        { src: "fotos/ceremonia/0203.webp", alt: "Los anillos" },
+        { src: "fotos/ceremonia/0207.webp", alt: "El beso" },
+        { src: "fotos/ceremonia/0240.webp", alt: "Vale levanta la libreta", texto: "Firmado, sellado y sin devolución" },
+        { src: "fotos/ceremonia/0251.webp", alt: "Abrazos después del sí" },
+        { src: "fotos/ceremonia/0330.webp", alt: "Foto con todos" },
+        { src: "fotos/ceremonia/0350.webp", alt: "Bajo el arco" },
+        { src: "fotos/ceremonia/0364.webp", alt: "Nosotros" },
+        { src: "fotos/ceremonia/0355.webp", alt: "Vale y Seba" } ] },
+    { titulo: "La fiesta", tono: "noche", carpeta: "fiesta",
+      texto: "Banda en vivo, micrófono en mano y una pista que no se vació nunca.",
+      frase: "Cantamos, bailamos y nos abrazamos como si la noche no tuviera final.",
+      fotos: [
+        { src: "fotos/fiesta/0389.webp", alt: "El vals", texto: "Bailando como si nadie mirara (miraban todos)" },
+        { video: "videos/fiesta-clip.mp4", poster: "videos/fiesta-clip.webp", alt: "La noche en movimiento" },
+        { src: "fotos/fiesta/0404.webp", alt: "A bailar" },
+        { src: "fotos/fiesta/0472.webp", alt: "Risas en la pista" },
+        { src: "fotos/fiesta/0495.webp", alt: "Beso en la pista" },
+        { src: "fotos/fiesta/0542.webp", alt: "Vale cantando con la banda", texto: "Afinación: discutible. Actitud: 10" },
+        { src: "fotos/fiesta/0536.webp", alt: "Con la banda" },
+        { video: "videos/la-pista.mp4", poster: "videos/la-pista.webp", alt: "Hasta el piso", texto: "Las rodillas pasaron factura al otro día" },
+        { src: "fotos/fiesta/0470.webp", alt: "Seba con los amigos", texto: "La barra brava" },
+        { src: "fotos/fiesta/0575.webp", alt: "Las chicas" },
+        { src: "fotos/fiesta/0559.webp", alt: "La torta" },
+        { src: "fotos/fiesta/0560.webp", alt: "El ramo" },
+        { src: "fotos/fiesta/0589.webp", alt: "Cantando con todas" },
+        { src: "fotos/fiesta/0603.webp", alt: "Fiesta con la batería" },
+        { src: "fotos/fiesta/0441.webp", alt: "El nene dormido en el sillón", texto: "Lo dio todo. Literal." },
+        { src: "fotos/fiesta/0617.webp", alt: "La foto final" } ] }
+  ],
+  /* Videos largos: aparecen en una sección propia antes del cierre.
+     Cada video puede ser un archivo propio { src: "videos/x.mp4" }
+     o un link de YouTube { youtube: "https://youtu.be/XXXX" } (recomendado: no pierde resolución). */
+  pelicula: {
+    titulo: "La película",
+    texto: "El trailer y una versión más larga del día, filmados por Love Story Cinema. Subí el volumen.",
+    videos: [
+      { nombre: "Trailer", youtube: "https://youtu.be/Ns7KbwmB1a0", poster: "videos/trailer.webp" },
+      { nombre: "Versión larga", youtube: "https://youtu.be/cqJswFzkIf4", poster: "videos/pelicula.webp" } ] }
+};
+/* ===================================================================== */
+
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+
+/* ---- textos ---- */
+const split = (w, start) => [...w].map((c, k) => `<span class="ch" style="--d:${start + k}">${c === " " ? "&nbsp;" : esc(c)}</span>`).join("");
+const [n1, n2] = BODA.nombres;
+$("#names").innerHTML = `<span>${split(n1, 0)}</span><span class="amp">${split("&", n1.length)}</span><span>${split(n2, n1.length + 1)}</span>`;
+$("#portada").src = BODA.portada;
+$("#fecha").textContent = BODA.fecha;
+$("#lugar").textContent = BODA.lugar;
+$("#cierreT").textContent = BODA.cierreTitulo;
+$("#cierre").textContent = BODA.cierre;
+$("#pie").textContent = BODA.pie;
+
+/* ---- lista plana para el visor ---- */
+const todas = [];
+BODA.capitulos.forEach(c => c.fotos.forEach(f => todas.push(f)));
+
+/* ---- foto o clip ---- */
+const altDe = f => f.alt || f.texto || "Foto de la boda";
+const media = f => f.video
+  ? `<video class="m" src="${esc(f.video)}" poster="${esc(f.poster || "")}" muted loop playsinline preload="metadata" aria-label="${esc(altDe(f))}"></video><i class="play">▶ Video</i>`
+  : `<img class="m" src="${esc(f.src)}" alt="${esc(altDe(f))}" loading="lazy" decoding="async">`;
+const GAL = window.GALERIA || {};
+const todasDe = c => (GAL[c.carpeta] || []).map(([n, w, h]) => ({ src: `fotos/${c.carpeta}/${n}.webp`, min: `fotos/${c.carpeta}/min/${n}.webp`, w, h }));
+const cuenta = (fs, c) => { const v = fs.filter(f => f.video).length, n = Math.max(fs.length - v, (GAL[c.carpeta] || []).length);
+  return [n ? `${n} foto${n > 1 ? "s" : ""}` : "", v ? `${v} video${v > 1 ? "s" : ""}` : ""].filter(Boolean).join(" · "); };
+
+/* ---- botón "ver todas" con una pila de miniaturas ---- */
+const verTodas = (c, ci) => {
+  const t = todasDe(c); if (!t.length) return "";
+  const pick = [t[Math.floor(t.length * .2)], t[Math.floor(t.length * .55)], t[Math.floor(t.length * .85)]];
+  return `<button class="ver-todas" data-cap="${ci}"><span class="pila">${pick.map((f, k) =>
+    `<img src="${esc(f.min)}" data-full="${esc(f.src)}" alt="" loading="lazy" style="--r:${[-10, 6, -2][k]}deg;--x:${[-14, 14, 0][k]}px">`).join("")}</span>
+    <span class="vt-txt">Ver todas las fotos<small>${t.length} de ${esc(c.titulo.toLowerCase())}</small></span></button>`;
+};
+
+/* ---- capítulos ---- */
+const forma = ["t", "b sm", "lg", "t sm", "b", "lg t"];
+let g = 0;
+$("#caps").innerHTML = BODA.capitulos.map((c, ci) => {
+  const start = g; g += c.fotos.length;
+  const sig = BODA.capitulos[ci + 1];
+  const figs = c.fotos.map((f, k) => {
+    const fig = `<figure class="ph ${forma[k % forma.length]}" data-i="${start + k}">
+      <div class="ph-in">${media(f)}</div>
+      ${f.texto ? `<figcaption>${esc(f.texto)}</figcaption>` : ""}</figure>`;
+    return k === 2 && c.frase ? `<p class="quote">${esc(c.frase)}</p>` + fig : fig;
+  }).join("");
+  const cards = c.fotos.map((f, k) => `<div class="card" data-i="${start + k}" data-k="${k}" style="--r:${((k * 37) % 11) - 5}">
+      ${media(f)}<span>${esc(f.texto || "")}</span></div>`).join("");
+  return `<section class="cap" data-tono="${esc(c.tono || "")}" aria-label="${esc(c.titulo)}">
+    <div class="pin"><div class="track">
+      <div class="title-card"><h2>${esc(c.titulo)}</h2><p>${esc(c.texto)}</p>${verTodas(c, ci) || `<small>${cuenta(c.fotos, c)}</small>`}</div>
+      ${figs}
+      <div class="next-card">${sig ? `Sigue<b>${esc(sig.titulo)} →</b>` : (BODA.pelicula ? `Y ahora…<b>${esc(BODA.pelicula.titulo)} ↓</b>` : `Y al final…<b>${esc(BODA.cierreTitulo)} ↓</b>`)}</div>
+    </div><div class="bar"><i></i></div></div>
+    <div class="mob">
+      <h2 data-rev>${esc(c.titulo)}</h2><p data-rev>${esc(c.texto)}</p>${verTodas(c, ci)}
+      <div class="stack">${cards}</div>
+      <div class="ctrl"><button class="prev" aria-label="Foto anterior">←</button><output>1 / ${c.fotos.length}</output><button class="next" aria-label="Foto siguiente">→</button></div>
+      <p class="hint">Deslizá la foto hacia un costado · tocala para verla grande</p>
+    </div></section>`;
+}).join("");
+
+/* ---- aparición al entrar en pantalla ---- */
+const revObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); revObs.unobserve(e.target); } }), { rootMargin: "0px -8% -8% 0px" });
+document.querySelectorAll("[data-rev], .ph").forEach(el => revObs.observe(el));
+/* las fotos verticales llevan forma de arco */
+document.querySelectorAll(".ph img").forEach(im => {
+  const chk = () => { if (im.naturalHeight > im.naturalWidth) im.closest(".ph").classList.add("arc"); };
+  im.complete ? chk() : im.addEventListener("load", chk);
+});
+document.querySelectorAll(".ph video").forEach(v => {
+  const chk = () => { if (v.videoHeight > v.videoWidth) v.closest(".ph").classList.add("arc"); };
+  v.readyState >= 1 ? chk() : v.addEventListener("loadedmetadata", chk);
+});
+/* los clips se reproducen solos (sin sonido) cuando están a la vista */
+const vidObs = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting && !reduce) e.target.play().catch(() => {}); else e.target.pause();
+}), { threshold: .3 });
+document.querySelectorAll("video.m").forEach(v => vidObs.observe(v));
+
+/* ---- la película ---- */
+const film = $("#pelicula");
+if (BODA.pelicula && BODA.pelicula.videos.length) {
+  const P = BODA.pelicula;
+  film.hidden = false;
+  film.innerHTML = `<div class="film-head"><h2 data-rev>${esc(P.titulo)}</h2><p data-rev>${esc(P.texto)}</p></div>
+    <div class="screen"><video id="peli" controls playsinline preload="none"></video><img class="ytp" alt="" hidden><button class="bp" aria-label="Reproducir">▶</button></div>
+    <a class="ytlink" target="_blank" rel="noopener" hidden>Ver en YouTube ↗</a>
+    ${P.videos.length > 1 ? `<div class="tabs">${P.videos.map((v, k) => `<button data-k="${k}" aria-pressed="${k === 0}">${esc(v.nombre)}</button>`).join("")}</div>` : ""}`;
+  const pv = $("#peli"), bp = film.querySelector(".bp"), scr = film.querySelector(".screen"),
+        ytp = film.querySelector(".ytp"), ytl = film.querySelector(".ytlink");
+  /* saca el código del video de cualquier link de YouTube */
+  const ytId = u => { const m = String(u || "").match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(u) ? u : ""); };
+  let actual = 0;
+  const quitarIframe = () => { const f = scr.querySelector("iframe"); if (f) f.remove(); };
+  const elegir = k => {
+    actual = k; const v = P.videos[k], id = ytId(v.youtube);
+    pv.pause(); quitarIframe(); bp.hidden = false;
+    if (id) {
+      pv.hidden = true; pv.removeAttribute("src");
+      ytp.hidden = false; ytp.src = v.poster || `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+      ytp.onerror = () => { ytp.onerror = null; ytp.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; };
+      ytl.hidden = false; ytl.href = `https://www.youtube.com/watch?v=${id}`;
+    } else {
+      ytp.hidden = true; ytl.hidden = true; pv.hidden = false;
+      pv.src = v.src; pv.poster = v.poster || "";
+    }
+    film.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.k === k));
+  };
+  const reproducir = () => {
+    const id = ytId(P.videos[actual].youtube);
+    if (!id) { pv.play().catch(() => {}); return; }
+    const f = document.createElement("iframe");
+    f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+    f.title = P.videos[actual].nombre || P.titulo;
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+    scr.append(f); bp.hidden = true;
+  };
+  film.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { elegir(+b.dataset.k); reproducir(); });
+  bp.onclick = reproducir;
+  pv.addEventListener("play", () => bp.hidden = true);
+  pv.addEventListener("ended", () => bp.hidden = false);
+  elegir(0);
+  film.querySelectorAll("[data-rev]").forEach(el => revObs.observe(el));
+}
+const tonos = [...document.querySelectorAll("section[data-tono]")];
+
+/* ---- medidas del riel horizontal ---- */
+const caps = [...document.querySelectorAll(".cap")];
+const desk = matchMedia("(min-width: 900px)");
+let dist = [];
+const medir = () => {
+  dist = caps.map(cap => {
+    const t = cap.querySelector(".track");
+    if (!desk.matches) { cap.style.height = ""; return 0; }
+    const d = Math.max(0, t.scrollWidth - innerWidth);
+    cap.style.height = (d + innerHeight) + "px";
+    return d;
+  });
+};
+const trackObs = new ResizeObserver(medir);
+caps.forEach(c => trackObs.observe(c.querySelector(".track")));
+addEventListener("resize", medir);
+desk.addEventListener("change", medir);
+medir();
+
+/* ---- bucle de animación ---- */
+const hero = $(".hero"), pin = $(".hero-pin"), names = $("#names");
+const xs = caps.map(() => 0);
+const frame = () => {
+  const vh = innerHeight, vw = innerWidth;
+  // portada: el arco se abre
+  const hp = clamp(-hero.getBoundingClientRect().top / (hero.offsetHeight - vh));
+  const e = 1 - Math.pow(1 - hp, 3);
+  const w0 = Math.min(vw * (vw < 600 ? .72 : .38), 460);
+  pin.style.setProperty("--w", lerp(w0, vw, e) + "px");
+  pin.style.setProperty("--h", lerp(vh * .6, vh, e) + "px");
+  pin.style.setProperty("--oy", lerp(vh * .06, 0, e) + "px");
+  pin.style.setProperty("--r", lerp(w0 / 2, 0, clamp(e * 1.4)) + "px");
+  pin.style.setProperty("--s", lerp(1.25, 1, e));
+  pin.style.setProperty("--shade", (e * .6).toFixed(3));
+  names.style.setProperty("--no", clamp(1 - hp * 2.2));
+  names.style.setProperty("--ny", (-hp * 120) + "px");
+  pin.style.setProperty("--no", clamp(1 - hp * 4));
+  pin.style.setProperty("--io", clamp((hp - .55) / .3));
+  // capítulos
+  let tono = "";
+  tonos.forEach(sec => { if (sec.hidden) return; const r = sec.getBoundingClientRect(); if (r.top <= vh * .5 && r.bottom > vh * .5) tono = sec.dataset.tono; });
+  if (!film.hidden) { const r = film.getBoundingClientRect(); const fp = clamp((vh - r.top) / (vh * .9)); const fe = 1 - Math.pow(1 - fp, 3);
+    film.style.setProperty("--fs", reduce ? 1 : lerp(.88, 1, fe).toFixed(4)); film.style.setProperty("--fr", lerp(28, 8, fe).toFixed(1) + "px"); }
+  caps.forEach((cap, i) => {
+    const r = cap.getBoundingClientRect();
+    if (!desk.matches) return;
+    const p = clamp(-r.top / Math.max(1, cap.offsetHeight - vh));
+    const target = -p * dist[i];
+    xs[i] = reduce ? target : xs[i] + (target - xs[i]) * .1;
+    const t = cap.querySelector(".track");
+    t.style.transform = `translate3d(${xs[i].toFixed(2)}px,0,0)`;
+    cap.querySelector(".bar").style.setProperty("--p", p.toFixed(4));
+    if (r.bottom > 0 && r.top < vh && !reduce) t.querySelectorAll(".ph").forEach(f => {
+      const b = f.getBoundingClientRect();
+      const off = (b.left + b.width / 2 - vw / 2) / vw;
+      f.style.setProperty("--px", (off * -b.width * .12).toFixed(1) + "px");
+    });
+  });
+  if (document.body.dataset.tono !== tono) document.body.dataset.tono = tono;
+  requestAnimationFrame(frame);
+};
+requestAnimationFrame(frame);
+
+/* ---- visor con transición ---- */
+const lb = $("#lb"), lbImg = $("#lbImg"), lbVid = $("#lbVid");
+let cur = 0, origen = null, lista = todas;
+const visor = i => lista[(i + lista.length) % lista.length].video ? lbVid : lbImg;
+const pintar = i => {
+  cur = (i + lista.length) % lista.length; const f = lista[cur];
+  lbVid.pause();
+  if (f.video) { lbImg.hidden = true; lbVid.hidden = false; lbVid.poster = f.poster || ""; lbVid.src = f.video; lbVid.muted = false; lbVid.play().catch(() => {}); }
+  else { lbVid.hidden = true; lbVid.removeAttribute("src"); lbVid.load(); lbImg.hidden = false; lbImg.src = f.src; lbImg.alt = altDe(f); }
+  $("#lbCap").textContent = f.texto || "";
+  if (lista !== todas) { const c = document.createElement("span"); c.className = "cnt"; c.textContent = `${cur + 1} de ${lista.length}`; $("#lbCap").append(c); }
+};
+const vt = (fn, from, to) => {
+  if (!document.startViewTransition || reduce || !from) { fn(); return; }
+  from.style.viewTransitionName = "foto";
+  const t = document.startViewTransition(() => { from.style.viewTransitionName = ""; if (to) to.style.viewTransitionName = "foto"; fn(); });
+  t.finished.finally(() => { if (to) to.style.viewTransitionName = ""; });
+};
+const abrir = (i, el, l = todas) => { lista = l; origen = el; vt(() => { pintar(i); lb.showModal(); }, el, visor(i)); };
+const cerrar = () => {
+  const back = origen && +origen.closest("[data-i]").dataset.i === cur ? origen : null;
+  lbVid.pause();
+  if (back) vt(() => lb.close(), visor(cur), back); else lb.close();
+};
+lb.addEventListener("cancel", ev => { ev.preventDefault(); cerrar(); });
+$("#lbX").onclick = cerrar;
+$("#lbPrev").onclick = () => pintar(cur - 1);
+$("#lbNext").onclick = () => pintar(cur + 1);
+lb.addEventListener("keydown", ev => { if (ev.key === "ArrowLeft") pintar(cur - 1); if (ev.key === "ArrowRight") pintar(cur + 1); });
+let sx = null;
+lb.addEventListener("pointerdown", ev => sx = ev.target === lbVid ? null : ev.clientX);
+lb.addEventListener("pointerup", ev => { if (sx === null) return; const dx = ev.clientX - sx; sx = null; if (Math.abs(dx) > 60) pintar(cur + (dx < 0 ? 1 : -1)); });
+lb.addEventListener("click", ev => { if (ev.target === lb) cerrar(); });
+document.querySelectorAll(".ph").forEach(f => f.addEventListener("click", () => abrir(+f.dataset.i, f.querySelector(".m"))));
+
+/* ---- grilla con todas las fotos del capítulo ---- */
+/* si falta una miniatura, usa la foto grande */
+document.addEventListener("error", ev => { const im = ev.target; if (im.tagName === "IMG" && im.dataset.full && im.src.indexOf(im.dataset.full) < 0) im.src = im.dataset.full; }, true);
+const gd = $("#gd"), gdC = $("#gdC");
+const abrirGrilla = ci => {
+  const c = BODA.capitulos[ci], t = todasDe(c);
+  gd.dataset.tono = c.tono || "";
+  $("#gdT").textContent = c.titulo;
+  $("#gdN").textContent = `${t.length} fotos · tocá una para verla grande`;
+  gdC.innerHTML = t.map((f, k) => `<button data-i="${k}" style="--d:${Math.min(k, 24)};--a:${(f.w / f.h).toFixed(3)}" aria-label="Foto ${k + 1} de ${t.length}">
+    <img src="${esc(f.min)}" data-full="${esc(f.src)}" width="${+f.w}" height="${+f.h}" alt="" loading="${k < 16 ? "eager" : "lazy"}" decoding="async"></button>`).join("");
+  gdC.onclick = ev => { const b = ev.target.closest("button[data-i]"); if (b) abrir(+b.dataset.i, b.querySelector("img"), t); };
+  gd.showModal(); gd.scrollTop = 0;
+};
+document.querySelectorAll("[data-cap]").forEach(b => b.addEventListener("click", () => abrirGrilla(+b.dataset.cap)));
+$("#gdX").onclick = () => gd.close();
+gd.addEventListener("click", ev => { if (ev.target === gd) gd.close(); });
+
+/* ---- pilas de polaroids ---- */
+document.querySelectorAll(".mob").forEach(m => {
+  const st = m.querySelector(".stack"), out = m.querySelector("output");
+  let cards = [...st.querySelectorAll(".card")];
+  const n = cards.length;
+  const pos = (c, k) => `translate(-50%,-50%) translateY(${k * 10}px) rotate(${(+c.style.getPropertyValue("--r")) * (k ? 1.2 : .4)}deg) scale(${1 - k * .035})`;
+  const layout = () => {
+    cards.forEach((c, k) => { c.style.zIndex = n - k; c.style.transform = pos(c, k); c.style.opacity = k > 3 ? 0 : 1; });
+    out.textContent = `${+cards[0].dataset.k + 1} / ${n}`;
+  };
+  const sig = dir => {
+    const top = cards[0];
+    top.style.transform = `translate(calc(-50% + ${dir * innerWidth}px),-50%) rotate(${dir * 24}deg)`;
+    top.style.opacity = 0;
+    setTimeout(() => { cards.push(cards.shift()); top.style.transition = "none"; layout(); top.offsetWidth; top.style.transition = ""; }, reduce ? 0 : 380);
+    cards[1].style.transform = pos(cards[1], 0);
+    out.textContent = `${+cards[1].dataset.k + 1} / ${n}`;
+  };
+  const ant = () => {
+    const c = cards.pop(); cards.unshift(c);
+    c.style.transition = "none"; c.style.opacity = 0; c.style.zIndex = n + 1;
+    c.style.transform = `translate(calc(-50% - ${innerWidth}px),-50%) rotate(-24deg)`;
+    c.offsetWidth; c.style.transition = ""; layout();
+  };
+  m.querySelector(".next").onclick = () => sig(1);
+  m.querySelector(".prev").onclick = ant;
+  let drag = null;
+  st.addEventListener("pointerdown", ev => {
+    const c = ev.target.closest(".card");
+    if (c !== cards[0]) return;
+    drag = { c, x: ev.clientX, y: ev.clientY, dx: 0, dy: 0 };
+    c.setPointerCapture(ev.pointerId); c.style.transition = "none";
+  });
+  st.addEventListener("pointermove", ev => {
+    if (!drag) return;
+    drag.dx = ev.clientX - drag.x; drag.dy = ev.clientY - drag.y;
+    drag.c.style.transform = `translate(calc(-50% + ${drag.dx}px),calc(-50% + ${drag.dy * .3}px)) rotate(${drag.dx * .06}deg)`;
+  });
+  const soltar = () => {
+    if (!drag) return;
+    const { c, dx, dy } = drag; drag = null; c.style.transition = "";
+    if (Math.abs(dx) > 80) sig(Math.sign(dx));
+    else if (Math.abs(dx) < 6 && Math.abs(dy) < 6) { layout(); abrir(+c.dataset.i, c.querySelector(".m")); }
+    else layout();
+  };
+  st.addEventListener("pointerup", soltar);
+  st.addEventListener("pointercancel", soltar);
+  layout();
+});
+
+/* ---- cursor ---- */
+if (matchMedia("(pointer: fine)").matches && !reduce) {
+  const cu = $(".cur");
+  document.documentElement.classList.add("corazon");
+  cu.style.transform = "translate(-100px,-100px)";
+  addEventListener("pointermove", ev => {
+    cu.style.transform = `translate(${ev.clientX}px,${ev.clientY}px)`;
+    cu.classList.toggle("big", !!ev.target.closest(".ph"));
+  });
+  document.addEventListener("pointerleave", () => cu.style.transform = "translate(-100px,-100px)");
+} else $(".cur").remove();
+}
+</script>
+</body>
+</html>
